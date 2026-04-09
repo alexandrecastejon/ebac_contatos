@@ -1,6 +1,7 @@
 import type { Contact } from '../types/contact'
 import { ActionsRow, Button } from '../styles/layout'
 import styled from 'styled-components'
+import { formatPhone } from '../utils/phone'
 
 type ContactItemProps = {
   contact: Contact
@@ -33,7 +34,7 @@ export const ContactItem = ({ contact, onEdit, onRemove }: ContactItemProps) => 
     <Item>
       <Name>{contact.fullName}</Name>
       <Data>{contact.email}</Data>
-      <Data>{contact.phone}</Data>
+      <Data>{formatPhone(contact.phone)}</Data>
 
       <ActionsRow>
         <Button type="button" $variant="secondary" onClick={() => onEdit(contact)}>

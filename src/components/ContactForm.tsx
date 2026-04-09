@@ -12,6 +12,7 @@ import {
   SectionTitle,
 } from '../styles/layout'
 import styled from 'styled-components'
+import { normalizePhone } from '../utils/phone'
 
 type FormErrors = {
   fullName?: string
@@ -31,8 +32,6 @@ const Form = styled.form`
 `
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-
-const normalizePhone = (value: string) => value.replace(/[^\d+()\-\s]/g, '').trim()
 
 export const ContactForm = ({ editingContact, onCancelEdit }: ContactFormProps) => {
   const dispatch = useDispatch<AppDispatch>()
